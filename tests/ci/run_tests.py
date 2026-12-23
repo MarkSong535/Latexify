@@ -69,6 +69,7 @@ class Bundle(unittest.TestCase):
         self.assertEqual(info["CFBundleIdentifier"], "com.marksongtech.latex")
         self.assertTrue(info["LSUIElement"])
         res = APP / "Contents" / "Resources"
+        self.assertEqual((res / info["CFBundleIconFile"]).read_bytes(), (ROOT / "assets/Latexify.icns").read_bytes())
         self.assertEqual((res / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
         self.assertTrue((res / "moe-ternary" / "ternary.bin").is_file())
         self.assertTrue((res / "moe-ternary" / "router.json").is_file())

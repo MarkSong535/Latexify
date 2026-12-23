@@ -1,3 +1,5 @@
+<img src="assets/logo.svg" width="96" alt="Latexify logo">
+
 # Latexify
 
 Select part of your screen and paste the math or text as LaTeX. Latexify lives in the macOS menu bar
@@ -6,14 +8,15 @@ keeps no clipboard history.
 
 ## Quick start
 
-You'll need **macOS 15.2 or later** and the **Xcode Command Line Tools**. Both handwriting models
-are included in the repository. From the repository root, run:
+[Download Latexify for Mac](https://github.com/MarkSong535/Latexify/releases/latest) · Apple silicon · macOS 15.2 or later
 
-```sh
-./build.sh install
-```
+1. Under **Assets**, download the `.dmg` file and open it.
+2. Drag **Latexify** onto **Applications**, eject the disk image, then open Latexify from Applications.
+3. Press **⌘⇧2** and allow Screen Recording in **System Settings → Privacy & Security**.
+4. Quit and reopen Latexify. Press **⌘⇧2**, drag over an equation and paste with **⌘V**.
 
-The script builds Latexify, installs it in `/Applications` and launches it.
+Release builds are ad hoc signed and have not been notarized by Apple. If macOS blocks the first
+launch, review the warning in **System Settings → Privacy & Security**.
 
 | Default Shortcut | Action |
 |---|---|
@@ -32,23 +35,6 @@ Use **$ƒ(x)$ → Shortcuts…** to change either shortcut. Both capture actions
 | Text and codes | Apple Vision reads text and detects barcodes. Core Image retries difficult codes with sharpening, scaling and rotation. |
 | Handwriting | A C kernel runs Muly’s 57 KB ternary mixture-of-experts model on the CPU by default. A Core ML FP16 model is also bundled. |
 | LaTeX formatting | The app and CLI share `Sources/LXRecognizer.m`, which uses glyph positions to identify superscripts and subscripts and groups text into inline or display math. |
-
-## Build and test
-
-To try the formatter without installing the app or granting screen access, build locally and pass
-a line of text to the command-line tool:
-
-```sh
-./build.sh
-build/lxcli row 'x² ≤ 9'
-# x^{2} \leq 9
-```
-
-Run the regression suite with Python 3 and the included fixtures:
-
-```sh
-python3 tests/ci/run_tests.py -v
-```
 
 [Full documentation](https://marksong.tech/project/latexify/) · [Recognition pipeline](https://marksong.tech/project/latexify/recognition/) · [Benchmark results](https://marksong.tech/project/latexify/results/)
 

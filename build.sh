@@ -16,6 +16,7 @@ APP=build/Latexify.app
 rm -rf $APP
 mkdir -p $APP/Contents/MacOS $APP/Contents/Resources
 cp build/Latexify $APP/Contents/MacOS/Latexify
+cp assets/Latexify.icns "$APP/Contents/Resources/"
 cp LICENSE "$APP/Contents/Resources/LICENSE"
 cp -R Models/moe $APP/Contents/Resources/moe
 cp -R Models/moe-ternary $APP/Contents/Resources/moe-ternary
@@ -25,6 +26,7 @@ cat > $APP/Contents/Info.plist <<PLIST
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
 <key>CFBundleIdentifier</key><string>com.marksongtech.latex</string>
+<key>CFBundleIconFile</key><string>Latexify.icns</string>
 <key>CFBundleName</key><string>Latexify</string>
 <key>CFBundleDisplayName</key><string>Latexify</string>
 <key>CFBundleExecutable</key><string>Latexify</string>
@@ -57,4 +59,17 @@ if [ "$1" = bench ]; then
   clang $CFLAGS $FW -framework IOKit -lIOReport -I tests tests/lxbench.m $CORE -o build/lxbench
   clang $CFLAGS $FW -framework IOKit -lIOReport -I tests tests/lxvariants.m $CORE -o build/lxvariants
   echo "built $(pwd)/build/lxbench and build/lxvariants"
+fi
+
+# ./build.sh dmg: package the signed app for drag-and-drop installation.
+if [ "$1" = dmg ]; then
+  stage=$(mktemp -d build/dmg.XXXXXX)
+  trap 'rm -rf "$stage"' EXIT
+  ditto "$APP" "$stage/Latexify.app"
+  ln -s /Applications "$stage/Applications"
+  codesign --verify --deep --strict "$stage/Latexify.app"
+  dmg="Latexify-$VERSION.dmg"
+  hdiutil create -ov -volname Latexify -srcfolder "$stage" -fs HFS+ -format UDZO "build/$dmg"
+  hdiutil verify "build/$dmg"
+  (cd build && shasum -a 256 "$dmg" > "$dmg.sha256")
 fi
