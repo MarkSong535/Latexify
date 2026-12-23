@@ -1,0 +1,143 @@
+[
+  {
+    "truth" : [
+      "https:\/\/example.com\/latexify?q=e%5E%7Bi%5Cpi%7D"
+    ],
+    "file" : "codes\/qr_large.png",
+    "kind" : "code"
+  },
+  {
+    "kind" : "code",
+    "truth" : [
+      "WIFI:S:Lab;T:WPA;P:correct-horse;;"
+    ],
+    "file" : "codes\/qr_small.png"
+  },
+  {
+    "file" : "codes\/qr_in_page.png",
+    "kind" : "code",
+    "truth" : [
+      "https:\/\/arxiv.org\/abs\/1706.03762"
+    ]
+  },
+  {
+    "truth" : [
+      "first code",
+      "second code"
+    ],
+    "file" : "codes\/qr_two.png",
+    "kind" : "code"
+  },
+  {
+    "truth" : [
+      "LTX-2026-0042"
+    ],
+    "file" : "codes\/code128.png",
+    "kind" : "code"
+  },
+  {
+    "kind" : "code",
+    "truth" : [
+      "hello aztec"
+    ],
+    "file" : "codes\/aztec.png"
+  },
+  {
+    "truth" : [
+
+    ],
+    "kind" : "code",
+    "file" : "codes\/none.png"
+  },
+  {
+    "kind" : "code",
+    "truth" : [
+      "https:\/\/example.org\/notes\/latexify"
+    ],
+    "file" : "codes\/tilt_20.png"
+  },
+  {
+    "file" : "codes\/tilt_45.png",
+    "kind" : "code",
+    "truth" : [
+      "https:\/\/example.org\/notes\/latexify"
+    ]
+  },
+  {
+    "kind" : "code",
+    "truth" : [
+      "https:\/\/example.org\/notes\/latexify"
+    ],
+    "file" : "codes\/tilt_perspective.png"
+  },
+  {
+    "kind" : "code",
+    "file" : "codes\/tilt_perspective_rot.png",
+    "truth" : [
+      "https:\/\/example.org\/notes\/latexify"
+    ]
+  },
+  {
+    "file" : "codes\/blur_2.png",
+    "truth" : [
+      "https:\/\/example.org\/notes\/latexify"
+    ],
+    "kind" : "code"
+  },
+  {
+    "kind" : "code",
+    "truth" : [
+      "https:\/\/example.org\/notes\/latexify"
+    ],
+    "file" : "codes\/blur_3.png"
+  },
+  {
+    "truth" : [
+      "https:\/\/example.org\/notes\/latexify"
+    ],
+    "kind" : "code",
+    "file" : "codes\/blur_4.png"
+  },
+  {
+    "file" : "codes\/blur_small.png",
+    "kind" : "code",
+    "truth" : [
+      "https:\/\/example.org\/notes\/latexify"
+    ]
+  },
+  {
+    "truth" : [
+      "https:\/\/example.org\/notes\/latexify"
+    ],
+    "file" : "codes\/tilt_blur.png",
+    "kind" : "code"
+  },
+  {
+    "truth" : [
+      "https:\/\/example.org\/notes\/latexify"
+    ],
+    "kind" : "code",
+    "file" : "codes\/perspective_blur.png"
+  },
+  {
+    "truth" : [
+      "https:\/\/example.org\/notes\/latexify"
+    ],
+    "file" : "codes\/tilt_blur_3.png",
+    "kind" : "code"
+  },
+  {
+    "file" : "codes\/perspective_blur_3.png",
+    "truth" : [
+      "https:\/\/example.org\/notes\/latexify"
+    ],
+    "kind" : "code"
+  },
+  {
+    "truth" : [
+      "https:\/\/example.org\/notes\/latexify"
+    ],
+    "kind" : "code",
+    "file" : "codes\/low_contrast_blur.png"
+  }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "file": "mixed/paragraph_then_qr.png",
+  "kind": "mixed",
+  "truth": "Let $x$ be a real number with $x^2 = 4$. Then $x = 2$ or $x = -2$, and no other value works. \\url{https://example.com/latexify?q=e%5E%7Bi%5Cpi%7D}",
+  "codes": [
+   "https://example.com/latexify?q=e%5E%7Bi%5Cpi%7D"
+  ]
+ },
+ {
+  "file": "mixed/equation_beside_qr.png",
+  "kind": "mixed",
+  "truth": "\\[ E = mc^2 \\] WIFI:S:Lab;T:WPA;P:correct-horse;;",
+  "codes": [
+   "WIFI:S:Lab;T:WPA;P:correct-horse;;"
+  ]
+ },
+ {
+  "file": "mixed/qr_between_text.png",
+  "kind": "mixed",
+  "truth": "Solve $3x + 5 = 20$ to get $x = 5$, then check that $3\\cdot 5 + 5 = 20$. LTX-2026-0042 If $a + b = 10$ and $a - b = 2$, then $a = 6$ and $b = 4$. The mean is $\\mu = 5$ and the variance $\\sigma^2$ is small.",
+  "codes": [
+   "LTX-2026-0042"
+  ]
+ }
+]

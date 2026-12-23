@@ -1,0 +1,47 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Build and test (macOS 26, Apple silicon)
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Toolchain
+        run: |
+          sw_vers
+          xcodebuild -version
+          clang --version | head -1
+
+      - name: Build the app and tools
+        run: ./build.sh
+
+      - name: Run the test suite
+        run: python3 tests/ci/run_tests.py -v
+
+      - name: Keep results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: |
+            build/test-results.json
+            ~/Library/Logs/Latexify/latexify.log
+          if-no-files-found: ignore

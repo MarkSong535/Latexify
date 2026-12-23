@@ -1,0 +1,106 @@
+[
+ {
+  "input": "f(x) = 3x + 2",
+  "latex": "f(x) = 3x + 2"
+ },
+ {
+  "input": "x+2=5",
+  "latex": "x+2=5"
+ },
+ {
+  "input": "3y - 4 = 11",
+  "latex": "3y - 4 = 11"
+ },
+ {
+  "input": "a ≤ b",
+  "latex": "a \\leq b"
+ },
+ {
+  "input": "x ≥ 0",
+  "latex": "x \\geq 0"
+ },
+ {
+  "input": "2 × 3 = 6",
+  "latex": "2 \\times 3 = 6"
+ },
+ {
+  "input": "x² + y² = r²",
+  "latex": "x^{2} + y^{2} = r^{2}"
+ },
+ {
+  "input": "a ÷ b",
+  "latex": "a \\div b"
+ },
+ {
+  "input": "Let x be a real number.",
+  "latex": "Let $x$ be a real number."
+ },
+ {
+  "input": "The value is 5.",
+  "latex": "The value is 5."
+ },
+ {
+  "input": "α + β = γ",
+  "latex": "\\alpha + \\beta = \\gamma"
+ },
+ {
+  "input": "π ≈ 3.14",
+  "latex": "\\pi \\approx 3.14"
+ },
+ {
+  "input": "√2",
+  "latex": "\\sqrt2"
+ },
+ {
+  "input": "∑ x",
+  "latex": "\\sum x"
+ },
+ {
+  "input": "x ∈ A",
+  "latex": "x \\in A"
+ },
+ {
+  "input": "A ∪ B ⊆ C",
+  "latex": "A \\cup B \\subseteq C"
+ },
+ {
+  "input": "a ≠ b",
+  "latex": "a \\neq b"
+ },
+ {
+  "input": "Hello, world!",
+  "latex": "Hello, world!"
+ },
+ {
+  "input": "50% of $10 & #1",
+  "latex": "50\\% of \\$10 \\& \\#1"
+ },
+ {
+  "input": "∞",
+  "latex": "\\infty"
+ },
+ {
+  "input": "→",
+  "latex": "\\to"
+ },
+ {
+  "input": "The area is πr².",
+  "latex": "The area is $\\pi r^{2}$."
+ },
+ {
+  "input": "Solve 3x + 5 = 20 to get x = 5.",
+  "latex": "Solve $3x + 5 = 20$ to get $x = 5$."
+ },
+ {
+  "input": "mathe-",
+  "latex": "mathe-"
+ },
+ {
+  "input": "R",
+  "latex": "R"
+ },
+ {
+  "input": "x",
+  "latex": "x"
+ }
+]
