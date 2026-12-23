@@ -1,0 +1,82 @@
+name: Release
+
+# Runs after Tests passes for a push to the default branch. Publishes v<VERSION> (VERSION file)
+# once: the first push releases v0.1.0; later pushes release only after VERSION is bumped.
+on:
+  workflow_run:
+    workflows: [Tests]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build and publish
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == github.event.repository.default_branch)
+    runs-on: macos-26
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SHA }}
+
+      - name: Read the version
+        id: version
+        run: |
+          version=$(tr -d '[:space:]' < VERSION)
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::VERSION must be MAJOR.MINOR.PATCH, got '$version'"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "v$version is already released; bump VERSION to publish a new release." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build
+        if: steps.version.outputs.exists == 'false'
+        run: ./build.sh
+
+      - name: Package
+        if: steps.version.outputs.exists == 'false'
+        run: |
+          zip="Latexify-${{ steps.version.outputs.version }}.zip"
+          ditto -c -k --sequesterRsrc --keepParent build/Latexify.app "$zip"
+          shasum -a 256 "$zip" | tee "$zip.sha256"
+          echo "ZIP=$zip" >> "$GITHUB_ENV"
+
+      - name: Publish
+        if: steps.version.outputs.exists == 'false'
+        run: |
+          version=${{ steps.version.outputs.version }}
+          cat > notes.md <<NOTES
+          Latexify $version: select a screen region and copy it as LaTeX (⇧⌘2), or copy the QR codes and barcodes in it (⌥⇧⌘2).
+
+          **Install.** Unzip and move Latexify.app to /Applications. This build is ad-hoc signed, not notarized:
+          the first time, right-click the app and choose Open (or run \`xattr -dr com.apple.quarantine /Applications/Latexify.app\`).
+          Grant Screen Recording when macOS asks. Requires macOS 15.2 or later on Apple silicon.
+
+          SHA-256: \`$(cut -d' ' -f1 "$ZIP.sha256")\`
+          NOTES
+          gh release create "v$version" "$ZIP" "$ZIP.sha256" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$SHA" \
+            --title "Latexify $version" \
+            --notes-file notes.md
+          echo "Released v$version from $SHA." >> "$GITHUB_STEP_SUMMARY"

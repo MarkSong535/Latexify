@@ -1,0 +1,307 @@
+[
+ {
+  "file": "rendered/eq00.png",
+  "kind": "rendered",
+  "truth": "E = mc^2"
+ },
+ {
+  "file": "rendered/eq01.png",
+  "kind": "rendered",
+  "truth": "a^2 + b^2 = c^2"
+ },
+ {
+  "file": "rendered/eq02.png",
+  "kind": "rendered",
+  "truth": "f(x) = 3x + 2"
+ },
+ {
+  "file": "rendered/eq03.png",
+  "kind": "rendered",
+  "truth": "e^{i\\pi} + 1 = 0"
+ },
+ {
+  "file": "rendered/eq04.png",
+  "kind": "rendered",
+  "truth": "\\alpha + \\beta \\leq \\gamma"
+ },
+ {
+  "file": "rendered/eq05.png",
+  "kind": "rendered",
+  "truth": "x_1 + x_2 = 5"
+ },
+ {
+  "file": "rendered/eq06.png",
+  "kind": "rendered",
+  "truth": "\\sin^2\\theta + \\cos^2\\theta = 1"
+ },
+ {
+  "file": "rendered/eq07.png",
+  "kind": "rendered",
+  "truth": "y = x^3 - 2x + 7"
+ },
+ {
+  "file": "rendered/eq08.png",
+  "kind": "rendered",
+  "truth": "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}"
+ },
+ {
+  "file": "rendered/eq09.png",
+  "kind": "rendered",
+  "truth": "\\int_0^1 x^2 \\, dx = \\frac{1}{3}"
+ },
+ {
+  "file": "rendered/eq10.png",
+  "kind": "rendered",
+  "truth": "\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}"
+ },
+ {
+  "file": "rendered/eq11.png",
+  "kind": "rendered",
+  "truth": "\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1"
+ },
+ {
+  "file": "rendered/eq12.png",
+  "kind": "rendered",
+  "truth": "x + 2 = 5"
+ },
+ {
+  "file": "rendered/eq13.png",
+  "kind": "rendered",
+  "truth": "3y - 4 = 11"
+ },
+ {
+  "file": "rendered/eq14.png",
+  "kind": "rendered",
+  "truth": "2x^2 + 3 = 21"
+ },
+ {
+  "file": "paragraph/tex0.png",
+  "kind": "paragraph",
+  "truth": "Let $x$ be a real number with $x^2 = 4$. Then $x = 2$ or $x = -2$, and no other value works."
+ },
+ {
+  "file": "paragraph/tex1.png",
+  "kind": "paragraph",
+  "truth": "The energy of a photon is $E = h\\nu$, where $h$ is Planck's constant and $\\nu$ is the frequency. For a free particle, $E^2 = p^2c^2 + m^2c^4$."
+ },
+ {
+  "file": "paragraph/tex2.png",
+  "kind": "paragraph",
+  "truth": "If $a + b = 10$ and $a - b = 2$, then $a = 6$ and $b = 4$. The mean is $\\mu = 5$ and the variance $\\sigma^2$ is small."
+ },
+ {
+  "file": "paragraph/tex3.png",
+  "kind": "paragraph",
+  "truth": "A function $f(x) = x^3$ is odd because $f(-x) = -f(x)$ for every $x$, while $g(x) = x^2$ is even."
+ },
+ {
+  "file": "paragraph/web0.png",
+  "kind": "paragraph-web",
+  "truth": "The area of a circle is $A = \\pi r^{2}$, and its circumference is $C = 2\\pi r$."
+ },
+ {
+  "file": "paragraph/web1.png",
+  "kind": "paragraph-web",
+  "truth": "Solve $3x + 5 = 20$ to get $x = 5$, then check that $3\\cdot 5 + 5 = 20$."
+ },
+ {
+  "file": "hand/syn200.png",
+  "kind": "hand-synthetic",
+  "truth": "x=14"
+ },
+ {
+  "file": "hand/syn201.png",
+  "kind": "hand-synthetic",
+  "truth": "y=10"
+ },
+ {
+  "file": "hand/syn202.png",
+  "kind": "hand-synthetic",
+  "truth": "81x^{2}+72"
+ },
+ {
+  "file": "hand/syn203.png",
+  "kind": "hand-synthetic",
+  "truth": "31-x"
+ },
+ {
+  "file": "hand/syn204.png",
+  "kind": "hand-synthetic",
+  "truth": "z-74=94"
+ },
+ {
+  "file": "hand/syn205.png",
+  "kind": "hand-synthetic",
+  "truth": "87y=47"
+ },
+ {
+  "file": "hand/syn206.png",
+  "kind": "hand-synthetic",
+  "truth": "z=42+87"
+ },
+ {
+  "file": "hand/syn207.png",
+  "kind": "hand-synthetic",
+  "truth": "y-68"
+ },
+ {
+  "file": "hand/syn208.png",
+  "kind": "hand-synthetic",
+  "truth": "73x^{3}=79"
+ },
+ {
+  "file": "hand/syn209.png",
+  "kind": "hand-synthetic",
+  "truth": "y=58"
+ },
+ {
+  "file": "hand/syn210.png",
+  "kind": "hand-synthetic",
+  "truth": "y^{3}-78=41"
+ },
+ {
+  "file": "hand/syn211.png",
+  "kind": "hand-synthetic",
+  "truth": "75-2=z"
+ },
+ {
+  "file": "hand/syn212.png",
+  "kind": "hand-synthetic",
+  "truth": "y=66-25"
+ },
+ {
+  "file": "hand/syn213.png",
+  "kind": "hand-synthetic",
+  "truth": "29-53=y"
+ },
+ {
+  "file": "hand/syn214.png",
+  "kind": "hand-synthetic",
+  "truth": "78+59z^{2}"
+ },
+ {
+  "file": "hand/syn215.png",
+  "kind": "hand-synthetic",
+  "truth": "36+46x"
+ },
+ {
+  "file": "hand/syn216.png",
+  "kind": "hand-synthetic",
+  "truth": "y-24"
+ },
+ {
+  "file": "hand/syn217.png",
+  "kind": "hand-synthetic",
+  "truth": "92z^{2}-24=40"
+ },
+ {
+  "file": "hand/syn218.png",
+  "kind": "hand-synthetic",
+  "truth": "y=11+2"
+ },
+ {
+  "file": "hand/syn219.png",
+  "kind": "hand-synthetic",
+  "truth": "34-69y^{3}"
+ },
+ {
+  "file": "hand/syn220.png",
+  "kind": "hand-synthetic",
+  "truth": "99+z"
+ },
+ {
+  "file": "hand/syn221.png",
+  "kind": "hand-synthetic",
+  "truth": "z^{3}=99"
+ },
+ {
+  "file": "hand/syn222.png",
+  "kind": "hand-synthetic",
+  "truth": "y=93+5"
+ },
+ {
+  "file": "hand/syn223.png",
+  "kind": "hand-synthetic",
+  "truth": "y-17"
+ },
+ {
+  "file": "hand/syn224.png",
+  "kind": "hand-synthetic",
+  "truth": "76x^{3}=33"
+ },
+ {
+  "file": "hand/syn225.png",
+  "kind": "hand-synthetic",
+  "truth": "x^{3}-13=75"
+ },
+ {
+  "file": "hand/syn226.png",
+  "kind": "hand-synthetic",
+  "truth": "62-z^{2}"
+ },
+ {
+  "file": "hand/syn227.png",
+  "kind": "hand-synthetic",
+  "truth": "x=24-6"
+ },
+ {
+  "file": "hand/syn228.png",
+  "kind": "hand-synthetic",
+  "truth": "56z^{2}-4=2"
+ },
+ {
+  "file": "hand/syn229.png",
+  "kind": "hand-synthetic",
+  "truth": "z=79+42"
+ },
+ {
+  "file": "hand/syn230.png",
+  "kind": "hand-synthetic",
+  "truth": "y-55=71"
+ },
+ {
+  "file": "hand/syn231.png",
+  "kind": "hand-synthetic",
+  "truth": "x=24-80"
+ },
+ {
+  "file": "hand/syn232.png",
+  "kind": "hand-synthetic",
+  "truth": "43-66=x"
+ },
+ {
+  "file": "hand/syn233.png",
+  "kind": "hand-synthetic",
+  "truth": "87x-45"
+ },
+ {
+  "file": "hand/syn234.png",
+  "kind": "hand-synthetic",
+  "truth": "z+29=83"
+ },
+ {
+  "file": "hand/syn235.png",
+  "kind": "hand-synthetic",
+  "truth": "29-64z"
+ },
+ {
+  "file": "hand/syn236.png",
+  "kind": "hand-synthetic",
+  "truth": "15-54y"
+ },
+ {
+  "file": "hand/syn237.png",
+  "kind": "hand-synthetic",
+  "truth": "y=81"
+ },
+ {
+  "file": "hand/syn238.png",
+  "kind": "hand-synthetic",
+  "truth": "y=61+42"
+ },
+ {
+  "file": "hand/syn239.png",
+  "kind": "hand-synthetic",
+  "truth": "92-79y^{2}"
+ }
+]

@@ -1,0 +1,6 @@
+build/
+tests/fixtures/
+tests/data/
+__pycache__/
+*.pyc
+.DS_Store
