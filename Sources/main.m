@@ -284,7 +284,7 @@ static OSStatus hotKeyHandler(EventHandlerCallRef next, EventRef event, void *da
 
 - (void)applicationDidFinishLaunching:(NSNotification *)n {
     self.work = dispatch_queue_create("latexify.recognize", DISPATCH_QUEUE_SERIAL);
-    // Handwriting MoE: the ternary CPU-only build by default; `defaults write app.muly.latexify
+    // Handwriting MoE: the ternary CPU-only build by default; `defaults write com.marksongtech.latex
     // handwritingModel fp16` switches to the Core ML fp16 models.
     BOOL fp16 = [[NSUserDefaults.standardUserDefaults stringForKey:@"handwritingModel"] isEqual:@"fp16"];
     NSString *models = [NSBundle.mainBundle.resourcePath stringByAppendingPathComponent:fp16 ? @"moe" : @"moe-ternary"];

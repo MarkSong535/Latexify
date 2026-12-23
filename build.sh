@@ -23,7 +23,7 @@ cat > $APP/Contents/Info.plist <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>CFBundleIdentifier</key><string>app.muly.latexify</string>
+<key>CFBundleIdentifier</key><string>com.marksongtech.latex</string>
 <key>CFBundleName</key><string>Latexify</string>
 <key>CFBundleDisplayName</key><string>Latexify</string>
 <key>CFBundleExecutable</key><string>Latexify</string>

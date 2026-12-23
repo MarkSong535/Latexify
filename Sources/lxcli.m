@@ -6,11 +6,17 @@
 //   lxcli ink <models-dir> <image>...     the MoE alone on each whole image (route, text, score)
 // LX_NO_MOE=1 runs Vision alone (no handwriting model); LX_DEBUG=1 traces glyphs and MoE reads.
 #import "LXRecognizer.h"
+#include <unistd.h>
+
+static FILE *results;
 
 static void emit(NSDictionary *d) {
     NSData *j = [NSJSONSerialization dataWithJSONObject:d options:NSJSONWritingSortedKeys | NSJSONWritingWithoutEscapingSlashes error:nil];
-    fwrite(j.bytes, 1, j.length, stdout);
-    fputc('\n', stdout);
+    if (!j || fwrite(j.bytes, 1, j.length, results) != j.length ||
+        fputc('\n', results) == EOF || fflush(results) == EOF) {
+        fprintf(stderr, "lxcli: failed to write JSON result\n");
+        exit(1);
+    }
 }
 
 int main(int argc, const char **argv) {
@@ -19,6 +25,13 @@ int main(int argc, const char **argv) {
         if (argc < 3) { fprintf(stderr, "usage: lxcli latex|both|ink <models> <image>... | qr <image>... | row <text>\n"); return 2; }
         NSString *mode = @(argv[1]);
         if ([mode isEqual:@"row"]) { puts(LXRowToLatex(@(argv[2]), nil, NULL).UTF8String); return 0; }
+        // Reserve the original output pipe for JSON. Native libraries can print
+        // diagnostics directly to fd 1, bypassing the CLI's logging conventions.
+        int output = dup(STDOUT_FILENO);
+        if (output < 0 || !(results = fdopen(output, "w")) || dup2(STDERR_FILENO, STDOUT_FILENO) < 0) {
+            perror("lxcli: setting up JSON output");
+            return 1;
+        }
         MWInk *ink = nil;
         int first = 2;
         if ([mode isEqual:@"latex"] || [mode isEqual:@"both"] || [mode isEqual:@"ink"]) {

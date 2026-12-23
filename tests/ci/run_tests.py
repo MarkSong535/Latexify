@@ -66,7 +66,7 @@ class Bundle(unittest.TestCase):
         version = (ROOT / "VERSION").read_text().strip()
         self.assertRegex(version, r"^\d+\.\d+\.\d+$")
         self.assertEqual(info["CFBundleShortVersionString"], version)
-        self.assertEqual(info["CFBundleIdentifier"], "app.muly.latexify")
+        self.assertEqual(info["CFBundleIdentifier"], "com.marksongtech.latex")
         self.assertTrue(info["LSUIElement"])
         res = APP / "Contents" / "Resources"
         self.assertTrue((res / "moe-ternary" / "ternary.bin").is_file())
